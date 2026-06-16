@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Info, Network, Settings, ShieldCheck, HeartPulse, Sparkles } from "lucide-react";
+import { Info, Network, Settings, ShieldCheck, HeartPulse, Sparkles, Activity } from "lucide-react";
 
 interface NodeItem {
   id: string;
@@ -23,102 +23,84 @@ export default function EcosystemVis() {
       category: "center",
       x: 400,
       y: 300,
-      details: "The core engineering solutions orchestrator. We take full ownership of system design, equipment procurement, installation integration, commissioning compliance, and 24/7 technical support.",
+      details: "The central engineering integrator. We take complete project responsibility from thermodynamic design and machinery sourcing to FSSAI/CDSCO validation audits.",
       icon: <Network className="w-6 h-6 text-white" />
     },
-    // Partners (Top Left quadrant)
+    // Strategic Sourcing Partners
     {
-      id: "bitzer",
-      label: "Bitzer Sourcing",
-      category: "partner",
-      x: 150,
-      y: 120,
-      details: "Sourcing heavy-duty reciprocating & screw compressors. Delivers high energy efficiency, robust durability in hot Indian climates, and precise capacity control.",
-      icon: <Settings className="w-4 h-4 text-[#009DFF]" />
-    },
-    {
-      id: "danfoss",
-      label: "Danfoss Controls",
+      id: "compressors",
+      label: "Heavy Compressors",
       category: "partner",
       x: 200,
-      y: 200,
-      details: "Electronic controllers, expansion valves, and automated regulation systems. Key for maintaining tight temperature limits of ±1°C and cloud-based auditing.",
-      icon: <Settings className="w-4 h-4 text-[#009DFF]" />
+      y: 120,
+      details: "Sourcing premium reciprocating, screw & scroll compressors from global brands like Bitzer, Copeland, and Danfoss to ensure raw reliability in Indian climates.",
+      icon: <Settings className="w-4 h-4 text-primary-blue" />
     },
     {
-      id: "copeland",
-      label: "Copeland Units",
+      id: "controls",
+      label: "Danfoss Control Systems",
       category: "partner",
-      x: 100,
-      y: 220,
-      details: "High-reliability scroll compressors and hermetic condensing packages. Sourced for medium capacity cold rooms and quiet commercial kitchen walk-ins.",
-      icon: <Settings className="w-4 h-4 text-[#009DFF]" />
+      x: 150,
+      y: 260,
+      details: "Electronic controllers, expansion valves, and automated regulation systems. Key for maintaining tight temperature limits of ±1°C.",
+      icon: <Settings className="w-4 h-4 text-primary-blue" />
     },
-    // Compliance (Top Right quadrant)
+    {
+      id: "condensers",
+      label: "Condensers & Evaporators",
+      category: "partner",
+      x: 220,
+      y: 450,
+      details: "High-efficiency heat exchangers and fans optimized for tropical heat, copper fins, and epoxy corrosion protection for marine/coastal setups.",
+      icon: <Settings className="w-4 h-4 text-primary-blue" />
+    },
+    // Compliance & Audits
     {
       id: "cdsco",
       label: "CDSCO Compliance",
       category: "compliance",
       x: 650,
-      y: 120,
-      details: "Compliance engineering for pharmaceutical vaccine storage and medical warehouses. Automated log validations (DQ/IQ/OQ/PQ) pass strict national drug rules.",
-      icon: <ShieldCheck className="w-4 h-4 text-[#00D4FF]" />
+      y: 150,
+      details: "Compliance engineering for pharmaceutical storage and medical warehouses. Validation documents (IQ/OQ/PQ) pass strict national drug rules.",
+      icon: <ShieldCheck className="w-4 h-4 text-emerald-600" />
     },
     {
       id: "fssai",
-      label: "FSSAI Standards",
+      label: "FSSAI Food Safety",
       category: "compliance",
       x: 600,
-      y: 200,
-      details: "Ensuring all agricultural, dairy, and food processing walk-in chambers meet safety mandates, correct airflow indexes, and easy-clean material guidelines.",
-      icon: <ShieldCheck className="w-4 h-4 text-[#00D4FF]" />
+      y: 280,
+      details: "Structuring agricultural, dairy, and food processing walk-in chambers to meet hygiene guidelines and air changes per hour.",
+      icon: <ShieldCheck className="w-4 h-4 text-emerald-600" />
     },
-    // Industries (Bottom Left quadrant)
+    // Core Industries
     {
       id: "pharma",
-      label: "Pharma Industry",
+      label: "Pharma Cold Chains",
       category: "industry",
-      x: 180,
-      y: 420,
-      details: "Life-saving medicines, vaccine cold chains, and biological labs requiring multi-sensor logs, dual redundancy failovers, and backup generators.",
-      icon: <HeartPulse className="w-4 h-4 text-[#EAF8FF]" />
-    },
-    {
-      id: "dairy",
-      label: "Dairy Cooperatives",
-      category: "industry",
-      x: 250,
-      y: 480,
-      details: "Bulk milk chilling tanks (5k to 50k L) reducing temperature from 35°C to 4°C in 2 hours. Integrates collection lines to eliminate seasonal milk spoilages.",
-      icon: <HeartPulse className="w-4 h-4 text-[#EAF8FF]" />
+      x: 350,
+      y: 100,
+      details: "Life-saving medicines, vaccine storage, and biological labs requiring multi-sensor logs and dual redundancy failover loops.",
+      icon: <HeartPulse className="w-4 h-4 text-red-600" />
     },
     {
       id: "agri",
-      label: "Agriculture Exporters",
+      label: "Agri Cooperatives",
       category: "industry",
-      x: 120,
-      y: 490,
-      details: "Bulk modular cold storage (100 to 500+ MT) with humidity and ethylene sensors to extend apple, potato, and crop sell seasons by 3-4 months.",
-      icon: <HeartPulse className="w-4 h-4 text-[#EAF8FF]" />
+      x: 480,
+      y: 500,
+      details: "Large-capacity modular cold stores (100 to 500+ MT) with humidity sensors to extend shelf life for fruits and vegetables.",
+      icon: <HeartPulse className="w-4 h-4 text-red-600" />
     },
-    // Competency (Bottom Right quadrant)
+    // Competency
     {
-      id: "design",
-      label: "System Design",
+      id: "monitoring",
+      label: "24/7 Remote Monitoring",
       category: "competency",
-      x: 620,
-      y: 420,
-      details: "Precision 3D space layouts and heat-load engineering. We right-size compressors and cooling coils to optimize energy bills and installation costs.",
-      icon: <Sparkles className="w-4 h-4 text-[#009DFF]" />
-    },
-    {
-      id: "support",
-      label: "24/7 Tech Support",
-      category: "competency",
-      x: 550,
-      y: 480,
-      details: "Continuous performance audits, scheduled tune-ups, filter cleanings, leak checks, and rapid technician dispatch for critical system alarms.",
-      icon: <Sparkles className="w-4 h-4 text-[#009DFF]" />
+      x: 580,
+      y: 430,
+      details: "Real-time cellular/WiFi tracking systems sending SMS and email alerts for temperature excursions or power trips.",
+      icon: <Activity className="w-4 h-4 text-primary-blue" />
     }
   ];
 
@@ -128,21 +110,22 @@ export default function EcosystemVis() {
 
   const getLineColor = (node: NodeItem) => {
     if (activeNode === node.id) {
-      if (node.category === "partner") return "#009DFF";
-      if (node.category === "compliance") return "#00D4FF";
-      if (node.category === "industry") return "#ffffff";
-      return "#009DFF";
+      if (node.category === "partner") return "#0066FF";
+      if (node.category === "compliance") return "#10B981";
+      if (node.category === "industry") return "#EF4444";
+      return "#0066FF";
     }
-    return "rgba(51, 65, 85, 0.4)"; // Default dim line
+    return "#E2E8F0"; // Default light dim line
   };
 
   return (
-    <div className="w-full bg-slate-950 border border-slate-900 rounded-3xl p-6 lg:p-10 relative overflow-hidden premium-border">
-      <div className="flex flex-col lg:flex-row items-center gap-10">
+    <div className="w-full bg-white border border-slate-200 rounded-3xl p-6 lg:p-10 shadow-lg relative overflow-hidden">
+      <div className="flex flex-col lg:flex-row items-center gap-8">
         
         {/* Left: Interactive Canvas */}
-        <div className="w-full lg:w-3/5 aspect-[4/3] relative bg-[#0b0f19] rounded-2xl border border-slate-900/60 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
+        <div className="w-full lg:w-3/5 aspect-[4/3] relative bg-slate-50 border border-slate-200/60 rounded-2xl flex items-center justify-center overflow-hidden">
+          {/* Map Grid Pattern */}
+          <div className="absolute inset-0 map-grid-pattern opacity-40 pointer-events-none" />
           
           <svg className="w-full h-full absolute inset-0 z-10" viewBox="0 0 800 600">
             {/* Draw connection lines */}
@@ -161,7 +144,7 @@ export default function EcosystemVis() {
                       stroke={getLineColor(node)}
                       strokeWidth={4}
                       strokeLinecap="round"
-                      opacity={0.3}
+                      opacity={0.15}
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
                       transition={{ duration: 0.5 }}
@@ -175,7 +158,7 @@ export default function EcosystemVis() {
                     y2={node.y}
                     stroke={getLineColor(node)}
                     strokeWidth={isActive ? 2 : 1}
-                    strokeDasharray={node.category === "compliance" ? "5,5" : undefined}
+                    strokeDasharray={node.category === "compliance" ? "4,4" : undefined}
                     strokeLinecap="round"
                     className="transition-all duration-300"
                   />
@@ -200,10 +183,15 @@ export default function EcosystemVis() {
                     <circle
                       cx={node.x}
                       cy={node.y}
-                      r={isCenter ? 45 : 28}
-                      fill={isCenter ? "rgba(0,157,255,0.15)" : "rgba(0,212,255,0.1)"}
+                      r={isCenter ? 46 : 28}
+                      fill={
+                        node.category === "partner" ? "rgba(0,102,255,0.1)" :
+                        node.category === "compliance" ? "rgba(16,185,129,0.1)" :
+                        node.category === "industry" ? "rgba(239,68,68,0.08)" :
+                        "rgba(0,102,255,0.1)"
+                      }
                       className="animate-ping"
-                      style={{ animationDuration: isCenter ? "3s" : "2s" }}
+                      style={{ animationDuration: isCenter ? "3.5s" : "2s" }}
                     />
                   )}
 
@@ -211,11 +199,17 @@ export default function EcosystemVis() {
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={isCenter ? 35 : 18}
-                    fill={isCenter ? "#009DFF" : isSelected ? "#0F172A" : "#1E293B"}
-                    stroke={isCenter ? "#00D4FF" : isSelected ? "#00D4FF" : "rgba(255,255,255,0.08)"}
-                    strokeWidth={isSelected ? 2 : 1}
-                    className="transition-all duration-300"
+                    r={isCenter ? 36 : 18}
+                    fill={isCenter ? "#0066FF" : isSelected ? "#F8FAFC" : "#FFFFFF"}
+                    stroke={
+                      isCenter ? "#0066FF" :
+                      node.category === "partner" ? "#0066FF" :
+                      node.category === "compliance" ? "#10B981" :
+                      node.category === "industry" ? "#EF4444" :
+                      "#94A3B8"
+                    }
+                    strokeWidth={isSelected || isCenter ? 2.5 : 1.5}
+                    className="transition-all duration-300 drop-shadow-sm"
                   />
 
                   {/* Node Label Text */}
@@ -223,10 +217,10 @@ export default function EcosystemVis() {
                     x={node.x}
                     y={node.y + (isCenter ? 50 : 32)}
                     textAnchor="middle"
-                    fill={isSelected ? "#00D4FF" : "#94A3B8"}
+                    fill={isCenter ? "#0066FF" : isSelected ? "#0F172A" : "#64748B"}
                     fontSize={isCenter ? 12 : 10}
-                    fontWeight={isCenter || isSelected ? "bold" : "normal"}
-                    className="select-none transition-all duration-300 pointer-events-none"
+                    fontWeight={isCenter || isSelected ? "bold" : "600"}
+                    className="select-none transition-all duration-300 pointer-events-none font-sans"
                   >
                     {node.label}
                   </text>
@@ -235,7 +229,7 @@ export default function EcosystemVis() {
             })}
           </svg>
 
-          {/* Floating UI Elements inside SVG Box */}
+          {/* Icon Overlay Centering */}
           {nodes.map((node) => {
             if (node.id === "center") return null;
             return (
@@ -261,9 +255,9 @@ export default function EcosystemVis() {
         </div>
 
         {/* Right: Info Card */}
-        <div className="w-full lg:w-2/5 flex flex-col gap-6">
-          <div className="bg-[#0b0f19] border border-slate-900 rounded-2xl p-6 relative min-h-[300px] flex flex-col justify-between">
-            <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-[#00D4FF]/10 to-transparent blur-md rounded-tr-2xl pointer-events-none" />
+        <div className="w-full lg:w-2/5 flex flex-col gap-5">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 relative min-h-[280px] flex flex-col justify-between shadow-sm">
+            <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-primary-blue/5 to-transparent blur-md rounded-tr-2xl pointer-events-none" />
             
             <AnimatePresence mode="wait">
               <motion.div
@@ -271,32 +265,33 @@ export default function EcosystemVis() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-4"
+                transition={{ duration: 0.18 }}
+                className="flex flex-col gap-3.5"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className={`text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full ${
-                    getActiveNodeData().category === "center" ? "bg-[#009DFF]/15 text-[#009DFF]" :
-                    getActiveNodeData().category === "partner" ? "bg-amber-500/10 text-amber-500" :
-                    getActiveNodeData().category === "compliance" ? "bg-[#00D4FF]/15 text-[#00D4FF]" :
-                    "bg-slate-800 text-slate-300"
+                <div>
+                  <span className={`text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                    getActiveNodeData().category === "center" ? "bg-primary-blue/15 text-primary-blue" :
+                    getActiveNodeData().category === "partner" ? "bg-blue-50 text-primary-blue border border-blue-100" :
+                    getActiveNodeData().category === "compliance" ? "bg-emerald-50 text-emerald-600 border border-emerald-100" :
+                    getActiveNodeData().category === "industry" ? "bg-red-50 text-red-600 border border-red-100" :
+                    "bg-slate-100 text-slate-600"
                   }`}>
-                    {getActiveNodeData().category.toUpperCase()}
+                    {getActiveNodeData().category === "center" ? "CORE INTEGRATOR" : getActiveNodeData().category.toUpperCase()}
                   </span>
                 </div>
 
-                <h4 className="font-display font-bold text-white text-xl lg:text-2xl">
+                <h4 className="font-display font-bold text-dark-navy text-lg lg:text-xl">
                   {getActiveNodeData().label}
                 </h4>
 
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed font-medium">
                   {getActiveNodeData().details}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            <div className="border-t border-slate-900/80 pt-4 mt-6 flex items-center gap-2 text-xs text-slate-500 font-medium">
-              <Info className="w-3.5 h-3.5 text-[#009DFF]" />
+            <div className="border-t border-slate-200 pt-4 mt-6 flex items-center gap-2 text-xs text-slate-500 font-semibold">
+              <Info className="w-3.5 h-3.5 text-primary-blue" />
               <span>Hover or tap on nodes to trace the connection architecture.</span>
             </div>
           </div>

@@ -8,9 +8,11 @@ module.exports = {
     extend: {
       colors: {
         'ice-blue': '#EAF8FF',
-        'primary-blue': '#009DFF',
+        'primary-blue': '#0066FF',
         'accent-cyan': '#00D4FF',
         'dark-navy': '#0F172A',
+        'light-bg': '#F8FAFC',
+        'border-gray': '#E2E8F0',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'sans-serif'],

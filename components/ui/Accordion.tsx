@@ -26,15 +26,15 @@ export default function Accordion({ items }: AccordionProps) {
         return (
           <div
             key={idx}
-            className="border border-slate-800 bg-slate-900/10 rounded-xl overflow-hidden transition-all duration-300 hover:border-slate-700"
+            className="border border-slate-200 bg-slate-50/50 rounded-xl overflow-hidden transition-all duration-300 hover:border-slate-350 hover:bg-slate-50"
           >
             <button
               onClick={() => toggleAccordion(idx)}
-              className="flex justify-between items-center w-full px-6 py-5 text-left text-white font-display font-semibold text-sm lg:text-base gap-4"
+              className="flex justify-between items-center w-full px-6 py-4.5 text-left text-dark-navy font-display font-bold text-sm lg:text-base gap-4"
             >
               <span>{item.question}</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#00D4FF] shrink-0 transition-transform duration-300 ${
+                className={`w-4 h-4 text-primary-blue shrink-0 transition-transform duration-300 ${
                   isOpen ? "rotate-180" : "rotate-0"
                 }`}
               />
@@ -47,7 +47,7 @@ export default function Accordion({ items }: AccordionProps) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.25, ease: "easeInOut" }}
                 >
-                  <div className="px-6 pb-6 text-sm text-slate-400 leading-relaxed border-t border-slate-900/50 pt-4 whitespace-pre-line">
+                  <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3.5 whitespace-pre-line font-medium">
                     {item.answer}
                   </div>
                 </motion.div>

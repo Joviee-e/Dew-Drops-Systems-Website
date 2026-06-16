@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, ClipboardList, Cpu, Hammer, Award, HelpCircle } from "lucide-react";
+import { ClipboardList, Layers, Cpu, Wrench, ShieldCheck, LifeBuoy } from "lucide-react";
 
 interface Step {
   num: string;
@@ -19,7 +19,7 @@ export default function InteractiveProcess() {
       num: "01",
       title: "Discovery & Planning",
       desc: "We begin with a comprehensive site audit to evaluate space limits, electrical grid capacity, crop loading temperatures, and CDSCO/FSSAI regulatory rules.",
-      icon: <ClipboardList className="w-5 h-5 text-white" />,
+      icon: <ClipboardList className="w-5 h-5" />,
       tasks: [
         "Comprehensive needs assessment and product matching",
         "Utility capacity audit (electrical power, water drainage)",
@@ -31,7 +31,7 @@ export default function InteractiveProcess() {
       num: "02",
       title: "Design & Engineering",
       desc: "Our engineering team drafts custom 3D space layouts, computes thermal load curves, selects compatible compressor units, and layouts optimal airflow patterns.",
-      icon: <Check className="w-5 h-5 text-white" />, // wait, let's keep clean icons
+      icon: <Layers className="w-5 h-5" />,
       tasks: [
         "3D structural designs and heat transmission mapping",
         "Air distribution calculations to prevent warm pockets",
@@ -43,7 +43,7 @@ export default function InteractiveProcess() {
       num: "03",
       title: "Equipment Procurement",
       desc: "We source matching compressors (Bitzer/Copeland), control panels (Danfoss), and evaporators (Carrier) at competitive B2B rates directly from global partners.",
-      icon: <Cpu className="w-5 h-5 text-white" />,
+      icon: <Cpu className="w-5 h-5" />,
       tasks: [
         "Machinery sourcing matching design requirements",
         "Pre-delivery testing and performance certification checks",
@@ -55,7 +55,7 @@ export default function InteractiveProcess() {
       num: "04",
       title: "Installation & Integration",
       desc: "Certified crews construct insulated walls, install high-speed sliding doors, layout refrigerant pipes, wire electrical systems, and plug in digital controllers.",
-      icon: <Hammer className="w-5 h-5 text-white" />,
+      icon: <Wrench className="w-5 h-5" />,
       tasks: [
         "Airtight PU panel wall & ceiling assembly",
         "Copper refrigerant pipe layout and pressure checks",
@@ -67,7 +67,7 @@ export default function InteractiveProcess() {
       num: "05",
       title: "Commissioning & Validation",
       desc: "We run pull-down performance tests, calibrate sensors, program controllers, conduct mapping audits, and deliver CDSCO/FSSAI compliance packs.",
-      icon: <Award className="w-5 h-5 text-white" />,
+      icon: <ShieldCheck className="w-5 h-5" />,
       tasks: [
         "System startups and thermal load pull-down tests",
         "Precision sensor calibration and alarms testing",
@@ -79,7 +79,7 @@ export default function InteractiveProcess() {
       num: "06",
       title: "Ongoing Support & SLA",
       desc: "We provide 24/7 technical assistance, scheduled preventive checkups, leak diagnostic reviews, and immediate priority emergency technician dispatches.",
-      icon: <HelpCircle className="w-5 h-5 text-white" />,
+      icon: <LifeBuoy className="w-5 h-5" />,
       tasks: [
         "Monthly visual checks and filter cleaning schedules",
         "Quarterly compressor diagnostics and performance tuning",
@@ -94,11 +94,11 @@ export default function InteractiveProcess() {
       {/* Steps Header Nav */}
       <div className="relative flex items-center justify-between overflow-x-auto pb-4 no-scrollbar">
         {/* Connection Line */}
-        <div className="absolute top-[26px] left-0 right-0 h-[2px] bg-slate-900 z-0 hidden lg:block" />
+        <div className="absolute top-[28px] left-0 right-0 h-[2px] bg-slate-800 z-0 hidden lg:block" />
         
         {/* Glowing Progress Line */}
         <div
-          className="absolute top-[26px] left-0 h-[2px] bg-[#009DFF] transition-all duration-500 z-10 hidden lg:block"
+          className="absolute top-[28px] left-0 h-[2px] bg-primary-blue transition-all duration-500 z-10 hidden lg:block"
           style={{ width: `${(activeStep / (steps.length - 1)) * 100}%` }}
         />
 
@@ -114,17 +114,17 @@ export default function InteractiveProcess() {
               <div
                 className={`w-14 h-14 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
                   isActive
-                    ? "border-[#00D4FF] bg-slate-950 text-white shadow-[0_0_20px_rgba(0,212,255,0.4)]"
+                    ? "border-accent-cyan bg-dark-navy text-accent-cyan shadow-[0_0_15px_rgba(0,212,255,0.3)]"
                     : isDone
-                    ? "border-[#009DFF] bg-[#009DFF] text-white"
-                    : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"
+                    ? "border-primary-blue bg-primary-blue text-white"
+                    : "border-slate-800 bg-slate-900 text-slate-500 hover:border-slate-700 hover:text-slate-400"
                 }`}
               >
                 {step.icon}
               </div>
               <span
                 className={`text-xs font-display font-semibold transition-colors ${
-                  isActive ? "text-[#00D4FF]" : "text-slate-400 group-hover:text-slate-200"
+                  isActive ? "text-accent-cyan" : "text-slate-400 group-hover:text-slate-200"
                 }`}
               >
                 {step.title}
@@ -138,12 +138,13 @@ export default function InteractiveProcess() {
       </div>
 
       {/* Step Info Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-slate-900/35 border border-slate-900 rounded-3xl p-6 lg:p-10 relative">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#009DFF]/5 to-transparent blur-xl pointer-events-none" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-10 relative overflow-hidden">
+        {/* Decorative corner light */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary-blue/10 to-transparent blur-xl pointer-events-none" />
         
         {/* Description */}
         <div className="lg:col-span-7 flex flex-col justify-center gap-4">
-          <span className="font-display font-black text-6xl text-[#009DFF]/20 tracking-tighter">
+          <span className="font-display font-black text-6xl text-slate-800 tracking-tighter">
             PHASE {steps[activeStep].num}
           </span>
           <h4 className="font-display font-bold text-2xl text-white">
@@ -155,15 +156,15 @@ export default function InteractiveProcess() {
         </div>
 
         {/* Deliverables Checklist */}
-        <div className="lg:col-span-5 bg-slate-950/60 border border-slate-900 p-6 rounded-2xl flex flex-col gap-4">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF]">
+        <div className="lg:col-span-5 bg-dark-navy/60 border border-slate-800 p-6 rounded-2xl flex flex-col gap-4">
+          <span className="text-xs font-bold uppercase tracking-widest text-accent-cyan">
             Key Engineering Tasks
           </span>
           <ul className="flex flex-col gap-3">
             {steps[activeStep].tasks.map((task, index) => (
               <li key={index} className="flex items-start gap-3 text-xs text-slate-300">
-                <div className="w-4 h-4 rounded-full bg-[#009DFF]/15 border border-[#009DFF]/40 flex items-center justify-center shrink-0 mt-0.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
+                <div className="w-4 h-4 rounded-full bg-primary-blue/20 border border-primary-blue/40 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent-cyan" />
                 </div>
                 <span>{task}</span>
               </li>

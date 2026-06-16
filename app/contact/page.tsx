@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, MessageSquare, ArrowRight, BookOpen } from "lucide-react";
+import Link from "next/link";
+import { Phone, Mail, MapPin, MessageSquare, ArrowRight, BookOpen, ChevronRight, Check } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ContactForm from "@/components/ui/ContactForm";
 import Accordion from "@/components/ui/Accordion";
@@ -13,173 +14,182 @@ export default function ContactPage() {
 
   const officeLocations = [
     {
-      city: "Navi Mumbai (HQ)",
-      type: "Corporate & Project Engineering",
-      address: "Logistics & Engineering Tower, Sector 15, Vashi, Navi Mumbai, MH - 400703",
-      phone: "+91 22 4976 3200",
-      email: "hq@dewdropssystems.com"
-    },
-    {
-      city: "Nasik Regional Office",
-      type: "Agricultural Sourcing Hub",
-      address: "Krishi Vikas Complex, Trimbak Road, Nasik, MH - 422007",
-      phone: "+91 253 268 4500",
-      email: "nasik@dewdropssystems.com"
-    },
-    {
-      city: "Pune Service Center",
-      type: "Pharma Compliance & Redundancy SLAs",
-      address: "Biotech Corridor, Phase 2, Hinjewadi, Pune, MH - 411057",
+      city: "Corporate Head Office (Pune)",
+      type: "Project Sizing & Engineering HQ",
+      address: "Logistics Tower, Sector 15, Hinjewadi Biotech Park, Pune, MH - 411057",
       phone: "+91 20 6689 7400",
       email: "pune@dewdropssystems.com"
+    },
+    {
+      city: "South India Office (Bengaluru)",
+      type: "Regional Cold Chain Sourcing Center",
+      address: "Krishi Bhavan Complex, MG Road, Bengaluru, KA - 560001",
+      phone: "+91 80 4910 8800",
+      email: "south@dewdropssystems.com"
+    },
+    {
+      city: "West India Office (Gujarat)",
+      type: "Dairy & Marine Industrial Integrator",
+      address: "Industrial GIDC Area, Phase 3, Anand, GJ - 388001",
+      phone: "+91 2692 249 700",
+      email: "west@dewdropssystems.com"
     }
   ];
 
   const getFaqItems = () => {
-    return faqs[activeFaqCat];
+    return faqs[activeFaqCat] || [];
   };
 
+  const faqItems = getFaqItems();
+  const leftColFaqs = faqItems.filter((_, idx) => idx % 2 === 0);
+  const rightColFaqs = faqItems.filter((_, idx) => idx % 2 === 1);
+
   return (
-    <div className="w-full bg-[#0F172A] overflow-hidden">
+    <div className="w-full bg-white text-slate-800 overflow-hidden">
       
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-24 pb-16 bg-grid-pattern border-b border-slate-900">
-        <div className="absolute top-1/3 left-1/2 w-[500px] h-[500px] bg-[#009DFF]/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center flex flex-col items-center gap-6">
-          <ScrollReveal variant="fadeDown">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Get In Touch
-            </span>
-          </ScrollReveal>
-          <ScrollReveal variant="fadeUp" delay={0.1}>
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
-              Let's Build Your <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009DFF] to-[#00D4FF] glow-text">
-                Cold Solution
-              </span>
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal variant="fadeUp" delay={0.2}>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-3xl">
-              Connect with our project engineering team. Submit your layout specifications and thermodynamic goals below to request an official quote.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* 1. HERO SECTION WITH BREADCRUMB */}
+      <section className="bg-slate-50 pt-8 pb-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <div className="lg:col-span-6 flex flex-col gap-5 text-left">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+              <Link href="/" className="hover:text-primary-blue transition-colors">Home</Link>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-slate-600">Contact Us</span>
+            </div>
 
-      {/* 2. FORM & LOCATIONS */}
-      <section className="py-24 bg-slate-950/20 border-b border-slate-900">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          {/* Left Column: Form */}
-          <div className="lg:col-span-7">
-            <ScrollReveal variant="fadeLeft">
-              <ContactForm />
+            <ScrollReveal variant="fadeUp">
+              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-dark-navy leading-tight tracking-tight">
+                Connect With <br />
+                <span className="text-primary-blue">Our Team</span>
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal variant="fadeUp" delay={0.1}>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                Submit your project parameters to request a call back or schedule an on-site thermodynamic heat-load diagnostic audit.
+              </p>
             </ScrollReveal>
           </div>
 
-          {/* Right Column: Office coordinates & WhatsApp */}
-          <div className="lg:col-span-5 flex flex-col gap-8 text-left">
-            <ScrollReveal variant="fadeRight">
-              <h2 className="font-display font-bold text-xl text-white border-b border-slate-900 pb-3 flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-[#00D4FF]" /> Our Corporate Coordinates
-              </h2>
-              <div className="flex flex-col gap-6 mt-4">
-                {officeLocations.map((loc, idx) => (
-                  <div key={idx} className="bg-slate-900/30 border border-slate-800 p-5 rounded-xl premium-border">
-                    <h3 className="font-display font-bold text-white text-base">{loc.city}</h3>
-                    <span className="text-[10px] text-[#009DFF] uppercase tracking-wider font-semibold block mt-0.5">{loc.type}</span>
-                    <p className="text-xs text-slate-400 leading-relaxed mt-3">{loc.address}</p>
-                    <div className="flex flex-col gap-1.5 mt-4 pt-4 border-t border-slate-900 text-xs">
-                      <div className="flex items-center gap-2">
-                        <Phone className="w-3.5 h-3.5 text-[#009DFF]" />
-                        <a href={`tel:${loc.phone.replace(/\s+/g, "")}`} className="hover:text-white transition-colors">{loc.phone}</a>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Mail className="w-3.5 h-3.5 text-[#009DFF]" />
-                        <a href={`mailto:${loc.email}`} className="hover:text-white transition-colors">{loc.email}</a>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* WhatsApp Floating-like layout banner */}
-              <div className="bg-[#25D366]/10 border border-[#25D366]/30 p-6 rounded-2xl flex flex-col gap-4 mt-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-white font-bold text-sm">Need a Fast Assessment?</h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Chat directly with a solution designer on WhatsApp.</p>
-                  </div>
-                </div>
-                <a
-                  href="https://wa.me/912249763200?text=Hi%20Dew%20Drops%20Systems!%20I'm%20interested%20in%20learning%2520more%2520about%2520cold%2520storage%2520solutions."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold tracking-wide py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md"
-                >
-                  Launch WhatsApp Chat
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </ScrollReveal>
+          {/* Right Sizing: Contact form right here */}
+          <div className="lg:col-span-6">
+            <ContactForm />
           </div>
         </div>
       </section>
 
-      {/* 3. GOOGLE MAPS PLACEHOLDER */}
-      <section className="py-24 bg-grid-pattern relative border-b border-slate-900">
+      {/* 2. WHATSAPP BOX & 4 CONNECT POINTS */}
+      <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center flex flex-col items-center gap-4 mb-12">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Locations
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#25D366]/5 border border-[#25D366]/20 p-6 sm:p-8 rounded-3xl">
+            
+            {/* Left green box */}
+            <div className="lg:col-span-4 flex flex-col gap-4 text-left">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow">
+                  <MessageSquare className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-dark-navy text-base">Quick Sizing Chat</h3>
+                  <p className="text-xs text-slate-500 font-semibold mt-0.5">Skip the forms and chat directly on WhatsApp.</p>
+                </div>
+              </div>
+              <a
+                href="https://wa.me/912249763200?text=Hi%20Dew%20Drops%20Systems!%20I'm%2520interested%2520in%2520discussing%2520a%2520cold%2520storage%2520installation."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md shadow-green-500/10"
+              >
+                Launch WhatsApp Chat
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            {/* Right 4 columns of connect points */}
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left border-t lg:border-t-0 lg:border-l border-slate-200 pt-6 lg:pt-0 lg:pl-8">
+              {[
+                { label: "Agri Storage", desc: "Fresh produce sizing & CA scrubbers advice." },
+                { label: "Dairy & Chilling", desc: "Bulk tanks rapid chill engineering guides." },
+                { label: "Pharma Validation", desc: "CDSCO DQ/IQ/OQ/PQ validation protocol support." },
+                { label: "Emergency Service", desc: "24/7 technical dispatch SLA contracts." }
+              ].map((point, idx) => (
+                <div key={idx} className="flex flex-col gap-1">
+                  <strong className="text-xs font-bold text-dark-navy">{point.label}</strong>
+                  <span className="text-[10px] text-slate-500 leading-normal font-semibold">{point.desc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. OFFICES COORDINATES & MAP */}
+      <section className="py-20 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-blue bg-primary-blue/10 px-3 py-1 rounded-full">
+              Offices
             </span>
-            <h2 className="font-display font-bold text-2xl text-white tracking-tight">
-              Interactive Sourcing Networks
+            <h2 className="font-display font-black text-3xl text-dark-navy tracking-tight">
+              Our Corporate Offices
             </h2>
           </div>
 
-          <ScrollReveal variant="scaleIn">
-            {/* Styled dark SVG map overlay representing HQ & regional sites */}
-            <div className="w-full aspect-[21/9] bg-[#0b0f19] border border-slate-800 rounded-3xl relative overflow-hidden flex items-center justify-center p-4 shadow-xl">
-              <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-              
-              {/* Graphic map mockup */}
-              <div className="w-full h-full max-w-2xl relative opacity-40 flex items-center justify-center pointer-events-none select-none">
-                <svg className="w-full h-full text-slate-800" viewBox="0 0 400 300" fill="currentColor">
-                  {/* Simplified India boundary points path */}
-                  <path d="M120,40 L160,20 L220,10 L280,30 L290,90 L260,110 L280,150 L250,180 L220,240 L190,280 L180,290 L170,250 L150,220 L130,200 L120,150 L110,120 L120,80 Z" />
-                </svg>
-                {/* Location markers */}
-                <div className="absolute top-[60%] left-[45%] w-3 h-3 bg-[#009DFF] rounded-full animate-ping" />
-                <div className="absolute top-[60%] left-[45%] w-2 h-2 bg-[#009DFF] rounded-full" />
-                <div className="absolute top-[52%] left-[42%] w-2 h-2 bg-[#00D4FF] rounded-full" />
-                <div className="absolute top-[68%] left-[49%] w-2 h-2 bg-[#00D4FF] rounded-full" />
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            {/* Left Coordinates list */}
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              {officeLocations.map((loc, idx) => (
+                <div key={idx} className="bg-white border border-slate-200 p-5 rounded-2xl flex flex-col gap-3 text-left shadow-sm hover:border-primary-blue/30 transition-colors">
+                  <div>
+                    <h3 className="font-display font-black text-base text-dark-navy">{loc.city}</h3>
+                    <span className="text-[9px] text-primary-blue uppercase tracking-wider font-extrabold block mt-0.5">{loc.type}</span>
+                  </div>
+                  <p className="text-xs text-slate-500 leading-relaxed font-semibold">{loc.address}</p>
+                  <div className="flex flex-col sm:flex-row gap-4 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-600">
+                    <a href={`tel:${loc.phone.replace(/\s+/g, "")}`} className="flex items-center gap-1.5 hover:text-primary-blue transition-colors">
+                      <Phone className="w-3.5 h-3.5 text-primary-blue" /> {loc.phone}
+                    </a>
+                    <a href={`mailto:${loc.email}`} className="flex items-center gap-1.5 hover:text-primary-blue transition-colors">
+                      <Mail className="w-3.5 h-3.5 text-primary-blue" /> {loc.email}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-              {/* Float badge */}
-              <div className="absolute bottom-6 left-6 bg-slate-900/95 border border-slate-850 p-4 rounded-xl text-left shadow-lg max-w-xs relative z-10">
-                <p className="text-xs font-bold text-white">Indian Service Centers Coverage</p>
-                <p className="text-[10px] text-slate-400 mt-1">
-                  Our network supports 24/7 technical assistance SLAs in all major logistics corridors and agricultural districts across India.
-                </p>
+            {/* Right Map Placeholder */}
+            <div className="lg:col-span-5 bg-white border border-slate-200 p-5 rounded-3xl shadow-sm flex items-center justify-center relative overflow-hidden">
+              <div className="absolute inset-0 map-grid-pattern opacity-40 pointer-events-none" />
+              
+              {/* SVG Map mock representing national coverage */}
+              <div className="w-full h-full max-w-sm relative opacity-60 flex items-center justify-center pointer-events-none select-none">
+                <svg className="w-full h-full text-slate-200" viewBox="0 0 200 200" fill="currentColor">
+                  <path d="M60,20 L80,10 L110,5 L140,15 L145,45 L130,55 L140,75 L125,90 L110,120 L95,140 L90,145 L85,125 L75,110 L65,100 L60,75 L55,60 L60,40 Z" />
+                </svg>
+                {/* Dots indicating regional hubs */}
+                <div className="absolute top-[60%] left-[45%] w-3.5 h-3.5 bg-primary-blue rounded-full animate-ping" />
+                <div className="absolute top-[60%] left-[45%] w-2 h-2 bg-primary-blue rounded-full" />
+                <div className="absolute top-[55%] left-[40%] w-2 h-2 bg-primary-blue rounded-full" />
+                <div className="absolute top-[68%] left-[50%] w-2 h-2 bg-primary-blue rounded-full" />
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 bg-dark-navy text-white text-[10px] font-bold p-3 rounded-xl shadow-md border border-slate-800 text-left">
+                National Maintenance & SLA support loops coverage actively maintained.
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
-      {/* 4. FAQ ACCORDION */}
-      <section className="py-24 bg-slate-950/20">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center flex flex-col items-center gap-4 mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" /> FAQs
+      {/* 4. FAQ ACCORDION (Categorized columns grid) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-blue bg-primary-blue/10 px-3 py-1 rounded-full flex items-center gap-1">
+              <BookOpen className="w-3.5 h-3.5" /> Reference Center
             </span>
-            <h2 className="font-display font-bold text-3xl text-white tracking-tight">
+            <h2 className="font-display font-black text-3xl text-dark-navy tracking-tight">
               Frequently Answered Questions
             </h2>
           </div>
@@ -188,17 +198,17 @@ export default function ContactPage() {
           <div className="flex items-center justify-center gap-2 mb-10 overflow-x-auto no-scrollbar pb-2">
             {[
               { id: "fundamentals", label: "Cold Room Basics" },
-              { id: "operational", label: "Operational Rules" },
-              { id: "refrigeration", label: "Refrigeration Loop" },
-              { id: "compliance", label: "Audit Compliance" },
+              { id: "operational", label: "Operating Directives" },
+              { id: "refrigeration", label: "Thermodynamics Loop" },
+              { id: "compliance", label: "CDSCO & FSSAI Audits" },
             ].map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveFaqCat(cat.id as FaqCategory)}
-                className={`px-5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                   activeFaqCat === cat.id
-                    ? "bg-[#009DFF]/15 text-[#00D4FF] border border-[#009DFF]/40"
-                    : "bg-slate-900/20 text-slate-400 border border-slate-900 hover:border-slate-800 hover:text-slate-200"
+                    ? "bg-primary-blue/10 text-primary-blue border border-primary-blue/20"
+                    : "bg-slate-50 text-slate-500 border border-slate-200 hover:border-slate-350 hover:text-dark-navy"
                 }`}
               >
                 {cat.label}
@@ -206,10 +216,15 @@ export default function ContactPage() {
             ))}
           </div>
 
-          {/* FAQ Accordion container */}
-          <ScrollReveal variant="fadeUp">
-            <Accordion items={getFaqItems()} />
-          </ScrollReveal>
+          {/* 2-column Accordions layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-left">
+            <ScrollReveal variant="fadeLeft">
+              <Accordion items={leftColFaqs} />
+            </ScrollReveal>
+            <ScrollReveal variant="fadeRight">
+              <Accordion items={rightColFaqs} />
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 

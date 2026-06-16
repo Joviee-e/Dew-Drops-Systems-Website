@@ -59,10 +59,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable} scroll-smooth`}>
-      <body className="bg-[#0F172A] text-slate-100 flex flex-col min-h-screen">
+      <body className="bg-white text-dark-navy flex flex-col min-h-screen">
         <Navbar />
         {/* Main Content Area */}
-        <main className="flex-grow pt-[73px]">
+        <main className="flex-grow pt-[73px] md:pt-[116px]">
           {children}
         </main>
         <Footer />

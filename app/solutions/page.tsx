@@ -1,201 +1,188 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Cpu, Thermometer, ShieldCheck, Laptop, Wrench, Grid, Layers } from "lucide-react";
+import { ArrowRight, CheckCircle2, Cpu, Thermometer, ShieldCheck, Laptop, Wrench, Grid, Layers, ChevronRight, Play, Check } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import InteractiveProcess from "@/components/ui/InteractiveProcess";
-import { services } from "@/lib/data/readmeData";
+import { services, projects } from "@/lib/data/readmeData";
 
 export default function SolutionsPage() {
-  const getIcon = (id: string) => {
-    switch (id) {
-      case "cold-room-installation":
-        return <Layers className="w-5 h-5 text-[#009DFF]" />;
-      case "refrigeration-systems":
-        return <Cpu className="w-5 h-5 text-[#009DFF]" />;
-      case "turnkey-projects":
-        return <Grid className="w-5 h-5 text-[#009DFF]" />;
-      case "warehousing-solutions":
-        return <ShieldCheck className="w-5 h-5 text-[#009DFF]" />;
-      case "machinery-procurement":
-        return <Thermometer className="w-5 h-5 text-[#009DFF]" />;
-      case "consultation-services":
-        return <Laptop className="w-5 h-5 text-[#009DFF]" />;
-      case "maintenance-support":
-        return <Wrench className="w-5 h-5 text-[#009DFF]" />;
-      default:
-        return <Cpu className="w-5 h-5 text-[#009DFF]" />;
-    }
-  };
+  const featuredProjects = projects.slice(0, 3); // Real Projects. Real Impact.
 
-  const coolingSolutions = [
-    {
-      id: "cold-rooms",
-      title: "Walk-In Cold Rooms",
-      desc: "Precision temperature-controlled modular rooms. Sized between 50 m³ and 2,000+ m³ for commercial produce holding, dairy unions, and kitchen inventories.",
-      spec: "Temp: -2°C to 10°C | Controls: Automated Danfoss | Panel: PU 100mm"
-    },
-    {
-      id: "blast-freezers",
-      title: "Industrial Blast Freezers",
-      desc: "Rapid cooling chambers engineered to drop core temperature to -35°C in under 4 hours. Minimizes cellular ice crystallization, preserving fish/meat textures.",
-      spec: "Temp: -30°C to -45°C | Airflow: High-velocity axial | Panel: PU 150mm"
-    },
-    {
-      id: "ripening-chambers",
-      title: "Banana & Mango Ripening Chambers",
-      desc: "Ethylene gas injection rooms with precise multi-stage temperature curves to control fruit ripening speeds and prevent post-harvest cargo rejection.",
-      spec: "Temp: 14°C to 20°C | Ethylene level: 100-150 ppm | Humidity: 90% RH"
-    },
-    {
-      id: "insulated-panels",
-      title: "Hygienic Insulated Panels",
-      desc: "Prefabricated Polyurethane (PU) wall and ceiling panels with camlock interlocking connectors. Clad with food-safe steel or anti-bacterial coatings.",
-      spec: "Density: 40 kg/m³ | Standard Fire Rating: B-s2, d0 | Joints: Airtight camlocks"
-    }
+  const coreSolutions = [
+    { title: "Modular Cold Chambers", desc: "Polyurethane insulated walk-ins built to target dairy, logistics, and kitchen volumes.", spec: "Temp: -2°C to +10°C | Panel: PU 100mm | Joint: Camlock Interlocking" },
+    { title: "Industrial Blast Freezers", desc: "High-velocity fans pulling temperature to -35°C within 4 hours to lock product cell structure.", spec: "Temp: -30°C to -45°C | Airflow: Axial Fan | Panel: PU 150mm" },
+    { title: "Controlled Atmosphere (CA) Rooms", desc: "Nitrogen, CO2, and humidity scrubbers slowing ripening speed for apples and fresh crops.", spec: "Temp: -1°C to +4°C | Humidity: 90% RH | Control: Cellular Smart Logs" },
+    { title: "Bulk Milk Chilling Tanks", desc: "Rapid thermal exchange vessels cooling raw dairy harvest from 35°C to 4°C within 2 hours.", spec: "Temp: 2°C to 4°C | Material: SS-304 Sanitary Grade | Cycle: Direct Expansion" },
+    { title: "Multi-Temperature Warehousing", desc: "Large distribution centers dividing deep freeze holding zones from chilled ambient docks.", spec: "Temp: Dual -25°C & +8°C | Doors: High-Speed Rollups | Layout: WMS Integrated" },
+    { title: "Banana Ripening Chambers", desc: "Ethylene gas dosing systems with automated temperature logs ensuring uniform fruit color.", spec: "Temp: 14°C to 20°C | Dosing: Automated Injection | Safety: Gas Leak Scanners" },
+    { title: "Process Hall Air Conditioning", desc: "Hygiene-focused HVAC cooling packaging lines and food prep rooms to CDSCO/FSSAI norms.", spec: "Temp: 15°C to 22°C | Filters: CDSCO compliant | Design: Air changes optimized" },
+    { title: "Dual-Redundancy Systems", desc: "Dual lead-lag cooling loops protecting critical pharmaceutical vaccine batches from downings.", spec: "Temp: ±1.0°C Accuracy | Loop: Alternating Auto-Flip | Power: UPS & Generator Link" }
+  ];
+
+  const valueCards = [
+    { title: "End-to-End Responsibility", desc: "One trusted engineering interface from thermodynamics audit to validation handover. No vendor finger-pointing." },
+    { title: "No Brand Sourcing Lock-In", desc: "We select components from Danfoss, Bitzer, Copeland, and Carrier based on your specs, not brand loyalty." },
+    { title: "Compliant Validation Packs", desc: "All pharma & food chambers are engineered CDSCO/FSSAI audit-ready, with complete IQ/OQ/PQ records." },
+    { title: "Energy-Optimized Heat Sizing", desc: "We calculate heat transmission coefficients to right-size compressors, keeping electricity bills optimized." },
+    { title: "24/7 Priority SLA Response", desc: "Critical refrigeration system issues receive rapid response dispatch, safeguarding inventory integrity." },
+    { title: "Proven B2B Integration Track", desc: "Over 250 successful cold installations completed across dairy cooperatives, exporters, and public health units." }
   ];
 
   return (
-    <div className="w-full bg-[#0F172A] overflow-hidden">
+    <div className="w-full bg-white text-slate-800 overflow-hidden">
       
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-24 pb-16 bg-grid-pattern border-b border-slate-900">
-        <div className="absolute top-1/3 left-1/2 w-[500px] h-[500px] bg-[#009DFF]/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center flex flex-col items-center gap-6">
-          <ScrollReveal variant="fadeDown">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Our Capabilities
-            </span>
-          </ScrollReveal>
-          <ScrollReveal variant="fadeUp" delay={0.1}>
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
-              Engineering Solutions <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009DFF] to-[#00D4FF] glow-text">
-                & Infrastructure
-              </span>
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal variant="fadeUp" delay={0.2}>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-3xl">
-              We design and coordinate complete cold infrastructure solutions. Explore our customized setup types, process flow frameworks, and sourcing services portfolio.
-            </p>
-          </ScrollReveal>
+      {/* 1. HERO SECTION WITH BREADCRUMB */}
+      <section className="bg-slate-50 pt-8 pb-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <div className="lg:col-span-7 flex flex-col gap-5 text-left">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+              <Link href="/" className="hover:text-primary-blue transition-colors">Home</Link>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-slate-600">Solutions</span>
+            </div>
+
+            <ScrollReveal variant="fadeUp">
+              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-dark-navy leading-tight tracking-tight">
+                Integrated Cold <br />
+                <span className="text-primary-blue">Infrastructure</span>
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal variant="fadeUp" delay={0.1}>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                We custom design, source, and build high-performance cooling environments. Check our core solution specifications, process timeline, and case studies portfolio.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          {/* Right: Cooling Unit representation image frame */}
+          <div className="lg:col-span-5">
+            <ScrollReveal variant="scaleIn" delay={0.2}>
+              <div className="bg-white border border-slate-200 p-5 rounded-3xl shadow-lg relative">
+                <div className="w-full aspect-video bg-slate-50 rounded-2xl border border-slate-100 flex flex-col justify-center items-center p-6 relative overflow-hidden">
+                  <div className="absolute inset-0 map-grid-pattern opacity-30 pointer-events-none" />
+                  {/* Evaporator drawing */}
+                  <svg viewBox="0 0 100 60" className="w-24 h-24 text-primary-blue mb-2">
+                    <rect x="10" y="10" width="80" height="30" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                    <circle cx="30" cy="25" r="8" fill="none" stroke="currentColor" strokeWidth="1" />
+                    <circle cx="70" cy="25" r="8" fill="none" stroke="currentColor" strokeWidth="1" />
+                    <line x1="10" y1="40" x2="90" y2="40" stroke="currentColor" strokeWidth="1" />
+                  </svg>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Carrier Evaporator Coil Profile</span>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
-      {/* 2. SPECIFIC SETUP TYPES */}
-      <section className="py-24 bg-slate-950/20 border-b border-slate-900">
+      {/* 2. CORE SOLUTIONS GRID (8 items) */}
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center flex flex-col items-center gap-4 mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Cooling Environments
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-blue bg-primary-blue/10 px-3 py-1 rounded-full">
+              Chambers & Loops
             </span>
-            <h2 className="font-display font-bold text-3xl text-white tracking-tight">
-              Custom-Engineered Chambers & Enclosures
+            <h2 className="font-display font-black text-3xl text-dark-navy tracking-tight">
+              Refrigeration Solutions & Custom Chambers
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {coolingSolutions.map((sol, idx) => (
-              <ScrollReveal key={sol.id} variant="fadeUp" delay={idx * 0.1}>
-                <div className="h-full bg-slate-900/35 border border-slate-800 p-8 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition-all duration-300 premium-border">
-                  <div className="flex flex-col gap-3 text-left">
-                    <h3 className="font-display font-bold text-xl text-white">{sol.title}</h3>
-                    <p className="text-sm text-slate-400 leading-relaxed mt-2">{sol.desc}</p>
-                  </div>
-                  <div className="bg-[#0b0f19] border border-slate-850 p-4 rounded-xl mt-6">
-                    <span className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold block mb-1">Standard Specs:</span>
-                    <span className="text-xs text-[#00D4FF] font-semibold">{sol.spec}</span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {coreSolutions.map((sol, idx) => (
+              <div key={idx} className="bg-slate-50 border border-slate-200 p-5 rounded-2xl flex flex-col justify-between hover:border-primary-blue/40 hover:bg-white transition-all shadow-sm">
+                <div className="flex flex-col gap-3 text-left">
+                  <h3 className="font-display font-bold text-base text-dark-navy">{sol.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed font-semibold">{sol.desc}</p>
                 </div>
-              </ScrollReveal>
+                <div className="bg-slate-100/50 border border-slate-200 p-3 rounded-lg mt-5 text-left">
+                  <span className="text-[9px] uppercase font-bold text-slate-400 block mb-1">Engineering Spec:</span>
+                  <span className="text-[10px] text-primary-blue font-bold block">{sol.spec}</span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. PROCESS FLOW DIAGRAM */}
-      <section className="py-24 bg-grid-pattern relative border-b border-slate-900">
-        <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-[#009DFF]/2 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-        
+      {/* 3. STEPPER PROCESS (Dark navy row) */}
+      <section className="bg-dark-navy text-white py-20 relative">
+        <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center flex flex-col items-center gap-4 mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Execution Roadmap
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-accent-cyan bg-primary-blue/20 border border-primary-blue/30 px-3 py-1 rounded-full">
+              Project Execution
             </span>
-            <h2 className="font-display font-bold text-3xl text-white tracking-tight">
-              Turnkey Process Flow Lifecycle
+            <h2 className="font-display font-black text-3xl text-white tracking-tight">
+              Our Six-Phase Turnkey Stepper
             </h2>
-            <p className="text-slate-400 text-sm max-w-xl">
-              We manage all six phases of the project lifecycle, coordinating design inputs, global sourcing logistics, panel installation, and compliance handovers.
-            </p>
           </div>
 
-          <ScrollReveal variant="scaleIn">
-            <InteractiveProcess />
-          </ScrollReveal>
+          <InteractiveProcess />
         </div>
       </section>
 
-      {/* 4. SOURCING SERVICES PORTFOLIO */}
-      <section className="py-24 bg-slate-950/20 border-b border-slate-900">
+      {/* 4. WHY PARTNER (6 cards) */}
+      <section className="py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center flex flex-col items-center gap-4 mb-16">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF] bg-[#00D4FF]/10 px-3 py-1 rounded-full">
-              Sourcing Portfolio
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-blue bg-primary-blue/10 px-3 py-1 rounded-full">
+              Sourcing Value
             </span>
-            <h2 className="font-display font-bold text-3xl text-white tracking-tight">
-              End-to-End Solutions Sourced for You
+            <h2 className="font-display font-black text-3xl text-dark-navy tracking-tight">
+              Why Operations Leaders Partner With Us
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <ScrollReveal key={service.id} variant="fadeUp" className="h-full">
-                <div id={service.id} className="h-full bg-slate-900/30 border border-slate-800 p-8 rounded-2xl flex flex-col justify-between hover:border-[#009DFF]/40 hover:bg-slate-900/50 transition-all duration-300 group premium-border">
-                  <div className="flex flex-col gap-4 text-left">
-                    <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-850 flex items-center justify-center shrink-0">
-                      {getIcon(service.id)}
-                    </div>
-                    <h3 className="font-display font-bold text-lg text-white group-hover:text-[#00D4FF] transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      {service.longDesc}
-                    </p>
-                    <div className="flex flex-col gap-2 mt-2 border-t border-slate-900 pt-4">
-                      {service.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-[11px] text-slate-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00D4FF] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {valueCards.map((val, idx) => (
+              <div key={idx} className="bg-white border border-slate-200 p-6 rounded-2xl hover:border-primary-blue/40 hover:shadow-md transition-all flex flex-col gap-3 text-left">
+                <div className="w-8 h-8 rounded-full bg-primary-blue/5 border border-primary-blue/10 flex items-center justify-center shrink-0">
+                  <Check className="w-4 h-4 text-primary-blue" />
                 </div>
-              </ScrollReveal>
+                <h4 className="font-display font-bold text-base text-dark-navy">{val.title}</h4>
+                <p className="text-xs text-slate-500 leading-relaxed font-semibold">{val.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. CTA */}
-      <section className="py-24 bg-grid-pattern relative">
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10 flex flex-col items-center gap-6">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-            Design Your Engineering Specifications With Us
-          </h2>
-          <p className="text-sm text-slate-400 max-w-xl">
-            Get in touch to schedule a free 30-minute site audit. We will size your cooling load requirements and compile a detailed project roadmap.
-          </p>
-          <Link
-            href="/contact"
-            className="bg-gradient-to-r from-[#009DFF] to-[#00D4FF] hover:from-[#00D4FF] hover:to-[#009DFF] text-white font-semibold text-sm tracking-wide px-8 py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all mt-2"
-          >
-            Start Your Sizing Study
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+      {/* 5. PROJECTS CAROUSEL (Case study previews) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center flex flex-col items-center gap-3 mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary-blue bg-primary-blue/10 px-3 py-1 rounded-full">
+              Real Impact
+            </span>
+            <h2 className="font-display font-black text-3xl text-dark-navy tracking-tight">
+              Real Projects. Real Impact.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredProjects.map((p, idx) => (
+              <div key={p.id} className="bg-slate-50 border border-slate-200 p-6 rounded-2xl flex flex-col justify-between hover:border-primary-blue/30 hover:bg-white transition-all shadow-sm text-left">
+                <div className="flex flex-col gap-3">
+                  <span className="text-[9px] font-bold text-primary-blue bg-primary-blue/5 border border-primary-blue/10 px-2 py-0.5 rounded w-fit">
+                    {p.industry} Case Study
+                  </span>
+                  <h3 className="font-display font-bold text-base text-dark-navy leading-snug">{p.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-4"><strong>Challenge:</strong> {p.challenge}</p>
+                </div>
+                <Link
+                  href={`/projects#${p.id}`}
+                  className="flex items-center gap-1 text-xs font-bold text-primary-blue mt-5 hover:translate-x-1 transition-transform"
+                >
+                  Read Review
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
