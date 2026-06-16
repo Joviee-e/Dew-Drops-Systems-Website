@@ -1,0 +1,176 @@
+"use client";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, ClipboardList, Cpu, Hammer, Award, HelpCircle } from "lucide-react";
+
+interface Step {
+  num: string;
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+  tasks: string[];
+}
+
+export default function InteractiveProcess() {
+  const [activeStep, setActiveStep] = useState<number>(0);
+
+  const steps: Step[] = [
+    {
+      num: "01",
+      title: "Discovery & Planning",
+      desc: "We begin with a comprehensive site audit to evaluate space limits, electrical grid capacity, crop loading temperatures, and CDSCO/FSSAI regulatory rules.",
+      icon: <ClipboardList className="w-5 h-5 text-white" />,
+      tasks: [
+        "Comprehensive needs assessment and product matching",
+        "Utility capacity audit (electrical power, water drainage)",
+        "Regulatory compliance pathway identification",
+        "Preliminary space planning & capacity layouts"
+      ]
+    },
+    {
+      num: "02",
+      title: "Design & Engineering",
+      desc: "Our engineering team drafts custom 3D space layouts, computes thermal load curves, selects compatible compressor units, and layouts optimal airflow patterns.",
+      icon: <Check className="w-5 h-5 text-white" />, // wait, let's keep clean icons
+      tasks: [
+        "3D structural designs and heat transmission mapping",
+        "Air distribution calculations to prevent warm pockets",
+        "Redundancy loops and electrical circuit schematics",
+        "Sourcing list generation from multiple partner brands"
+      ]
+    },
+    {
+      num: "03",
+      title: "Equipment Procurement",
+      desc: "We source matching compressors (Bitzer/Copeland), control panels (Danfoss), and evaporators (Carrier) at competitive B2B rates directly from global partners.",
+      icon: <Cpu className="w-5 h-5 text-white" />,
+      tasks: [
+        "Machinery sourcing matching design requirements",
+        "Pre-delivery testing and performance certification checks",
+        "Warranties verification and logistics tracking",
+        "Acoustic silencing enclosure selections"
+      ]
+    },
+    {
+      num: "04",
+      title: "Installation & Integration",
+      desc: "Certified crews construct insulated walls, install high-speed sliding doors, layout refrigerant pipes, wire electrical systems, and plug in digital controllers.",
+      icon: <Hammer className="w-5 h-5 text-white" />,
+      tasks: [
+        "Airtight PU panel wall & ceiling assembly",
+        "Copper refrigerant pipe layout and pressure checks",
+        "Electrical wiring and sensor position alignments",
+        "Safety relief systems and auto-curtains installations"
+      ]
+    },
+    {
+      num: "05",
+      title: "Commissioning & Validation",
+      desc: "We run pull-down performance tests, calibrate sensors, program controllers, conduct mapping audits, and deliver CDSCO/FSSAI compliance packs.",
+      icon: <Award className="w-5 h-5 text-white" />,
+      tasks: [
+        "System startups and thermal load pull-down tests",
+        "Precision sensor calibration and alarms testing",
+        "Temperature mapping validation report generation",
+        "Operational training for client facilities teams"
+      ]
+    },
+    {
+      num: "06",
+      title: "Ongoing Support & SLA",
+      desc: "We provide 24/7 technical assistance, scheduled preventive checkups, leak diagnostic reviews, and immediate priority emergency technician dispatches.",
+      icon: <HelpCircle className="w-5 h-5 text-white" />,
+      tasks: [
+        "Monthly visual checks and filter cleaning schedules",
+        "Quarterly compressor diagnostics and performance tuning",
+        "Annual validation audits and sensor calibrations",
+        "24/7 priority emergency response loops"
+      ]
+    }
+  ];
+
+  return (
+    <div className="w-full flex flex-col gap-10">
+      {/* Steps Header Nav */}
+      <div className="relative flex items-center justify-between overflow-x-auto pb-4 no-scrollbar">
+        {/* Connection Line */}
+        <div className="absolute top-[26px] left-0 right-0 h-[2px] bg-slate-900 z-0 hidden lg:block" />
+        
+        {/* Glowing Progress Line */}
+        <div
+          className="absolute top-[26px] left-0 h-[2px] bg-[#009DFF] transition-all duration-500 z-10 hidden lg:block"
+          style={{ width: `${(activeStep / (steps.length - 1)) * 100}%` }}
+        />
+
+        {steps.map((step, idx) => {
+          const isActive = idx === activeStep;
+          const isDone = idx < activeStep;
+          return (
+            <button
+              key={step.num}
+              onClick={() => setActiveStep(idx)}
+              className="flex flex-col items-center gap-3 relative z-20 shrink-0 px-4 group"
+            >
+              <div
+                className={`w-14 h-14 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
+                  isActive
+                    ? "border-[#00D4FF] bg-slate-950 text-white shadow-[0_0_20px_rgba(0,212,255,0.4)]"
+                    : isDone
+                    ? "border-[#009DFF] bg-[#009DFF] text-white"
+                    : "border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"
+                }`}
+              >
+                {step.icon}
+              </div>
+              <span
+                className={`text-xs font-display font-semibold transition-colors ${
+                  isActive ? "text-[#00D4FF]" : "text-slate-400 group-hover:text-slate-200"
+                }`}
+              >
+                {step.title}
+              </span>
+              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest -mt-1">
+                Phase {step.num}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Step Info Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-slate-900/35 border border-slate-900 rounded-3xl p-6 lg:p-10 relative">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#009DFF]/5 to-transparent blur-xl pointer-events-none" />
+        
+        {/* Description */}
+        <div className="lg:col-span-7 flex flex-col justify-center gap-4">
+          <span className="font-display font-black text-6xl text-[#009DFF]/20 tracking-tighter">
+            PHASE {steps[activeStep].num}
+          </span>
+          <h4 className="font-display font-bold text-2xl text-white">
+            {steps[activeStep].title}
+          </h4>
+          <p className="text-sm text-slate-400 leading-relaxed max-w-xl">
+            {steps[activeStep].desc}
+          </p>
+        </div>
+
+        {/* Deliverables Checklist */}
+        <div className="lg:col-span-5 bg-slate-950/60 border border-slate-900 p-6 rounded-2xl flex flex-col gap-4">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#00D4FF]">
+            Key Engineering Tasks
+          </span>
+          <ul className="flex flex-col gap-3">
+            {steps[activeStep].tasks.map((task, index) => (
+              <li key={index} className="flex items-start gap-3 text-xs text-slate-300">
+                <div className="w-4 h-4 rounded-full bg-[#009DFF]/15 border border-[#009DFF]/40 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#00D4FF]" />
+                </div>
+                <span>{task}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
